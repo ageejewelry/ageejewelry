@@ -5,7 +5,7 @@
 window.AGEE = {
   DEPOSIT_LINK: "",
   DEPOSIT_PCT: 0.5,
-  WAIT: "Ships 2–3 weeks after deposit",
+  WAIT: "Ships 10–14 days after deposit",
   items: [
     /* ---- Rings (collection A) ---- */
     ["ra01","BR2126","Baguette Cuban Ring","rings","14g",249,"tri"],

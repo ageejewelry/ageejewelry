@@ -165,6 +165,7 @@
   }
 </style>
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/collection/collection.css">
 </head>
 <body>
 
@@ -396,30 +397,44 @@
 })();
 </script>
 
-<!-- MADE TO ORDER -->
-<section class="mto-promo" aria-labelledby="mto-promo-title">
-  <div class="mto-promo-inner">
-    <div class="mto-promo-imgs" aria-hidden="true">
-      <img src="/collection/img/cat03.jpg" alt="" loading="lazy" width="600" height="600">
-      <img src="/collection/img/ra06.jpg" alt="" loading="lazy" width="600" height="600">
-      <img src="/collection/img/cat28.jpg" alt="" loading="lazy" width="600" height="600">
-      <img src="/collection/img/cat39.jpg" alt="" loading="lazy" width="600" height="600">
+<!-- MADE TO ORDER (dropship: ordered after deposit) -->
+<section class="shop mto-home" id="made-to-order" aria-labelledby="mto-home-title">
+  <div class="section-header">
+    <div class="section-eyebrow">Shop All &middot; Made to Order</div>
+    <h2 class="section-title" id="mto-home-title">90+ More Pieces, Made for You</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="mto-wrap">
+    <p class="page-lede">These pieces aren&rsquo;t in our Charlotte stock yet. Pay the deposit, we order it for you, and we text you photos before it ships.</p>
+    <div class="mto-steps" role="list">
+      <div class="mto-step" role="listitem"><span class="num">1</span><b>Pay 50% deposit</b><span>Pick your piece, finish and size. Your deposit starts the order.</span></div>
+      <div class="mto-step" role="listitem"><span class="num">2</span><b><span class="mto-wait">Ships 10&ndash;14 days after deposit</span></b><span>We text you updates and a photo or video before it ships.</span></div>
+      <div class="mto-step" role="listitem"><span class="num">3</span><b>Pay balance &amp; receive</b><span>Free tracked US shipping, or pickup in Charlotte.</span></div>
     </div>
-    <div class="mto-promo-copy">
-      <div class="section-eyebrow">Made to Order</div>
-      <h2 class="section-title" id="mto-promo-title">90+ More Pieces</h2>
-      <p>Iced rings, pendants, bracelets and chains. Start with a 50% deposit, ships in 2&ndash;3 weeks. Free tracked shipping or Charlotte pickup.</p>
-      <a href="/collection/" class="hero-cta">Shop the Collection</a>
+    <div class="mto-bar">
+      <div class="mto-filters" role="group" aria-label="Filter made-to-order pieces">
+        <button type="button" class="mto-chip" data-cat="all" aria-pressed="true">All</button>
+        <button type="button" class="mto-chip" data-cat="rings" aria-pressed="false">Rings</button>
+        <button type="button" class="mto-chip" data-cat="pendants" aria-pressed="false">Pendants</button>
+        <button type="button" class="mto-chip" data-cat="bracelets" aria-pressed="false">Bracelets</button>
+        <button type="button" class="mto-chip" data-cat="chains" aria-pressed="false">Chains</button>
+      </div>
+      <label class="mto-sort"><span>Sort</span>
+        <select id="mto-sort">
+          <option value="featured">Featured</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+        </select>
+      </label>
     </div>
+    <p class="mto-count" id="mto-count" aria-live="polite"></p>
+    <div class="mto-grid" id="mto-grid"></div>
+    <p class="mto-foot">Deposits are non-refundable once your piece goes into production. <a href="/policies/#made-to-order">Made-to-order policy</a> &middot; Don&rsquo;t see it? <a href="/custom/">Design your own</a> or <a href="sms:+16197248107">text us a photo</a> and we&rsquo;ll source it.</p>
   </div>
 </section>
 <style>
-  .mto-promo { background: var(--black); padding: 72px 40px; border-top: 1px solid rgba(212,175,55,0.12); }
-  .mto-promo-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
-  .mto-promo-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
-  .mto-promo-imgs img { width: 100%; height: auto; display: block; }
-  .mto-promo-copy p { color: var(--gray); font-size: 14px; line-height: 1.8; margin: 18px 0 28px; }
-  @media (max-width: 800px) { .mto-promo { padding: 56px 20px; } .mto-promo-inner { grid-template-columns: 1fr; gap: 28px; text-align: center; } }
+  .mto-home { border-top: 1px solid rgba(212,175,55,0.12); }
+  .mto-home .mto-wrap { padding-bottom: 72px; }
 </style>
 
 <!-- SEE IT REAL -->
@@ -554,5 +569,46 @@
   <a href="sms:+16197248107" class="btn-ig">Text Us</a>
   <a href="/custom/" class="btn-custom">Custom Order</a>
 </div>
+<dialog class="mto-dialog" id="mto-dialog" aria-labelledby="mto-d-title">
+  <form class="req-form mto-form" name="made-to-order" method="POST" action="/collection/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="made-to-order">
+    <p class="hp"><label>Don&rsquo;t fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <input type="hidden" name="item">
+    <input type="hidden" name="code">
+    <input type="hidden" name="price">
+    <input type="hidden" name="deposit">
+    <button type="button" class="mto-x" aria-label="Close" data-close>&times;</button>
+    <div class="mto-d-head">
+      <img id="mto-d-img" alt="" width="120" height="120">
+      <div>
+        <div class="stock-badge made-to-order">Made to Order</div>
+        <h2 id="mto-d-title"></h2>
+        <div class="mto-d-meta" id="mto-d-meta"></div>
+        <div class="mto-d-price" id="mto-d-price"></div>
+      </div>
+    </div>
+    <div class="row-2">
+      <label class="field">Full Name<input type="text" name="full_name" autocomplete="name" required></label>
+      <label class="field">Phone or Instagram<input type="text" name="contact" placeholder="(704) 555-0123 or @handle" required></label>
+    </div>
+    <label class="field">Email<input type="email" name="email" autocomplete="email" required placeholder="For your receipt and order updates"></label>
+    <div class="row-2">
+      <label class="field">Finish<select name="finish" id="mto-finish" required></select></label>
+      <label class="field"><span id="mto-size-label">Size</span><select name="size" id="mto-size" required></select></label>
+    </div>
+    <label class="field">Delivery
+      <select name="delivery" required>
+        <option>Free tracked shipping (US)</option>
+        <option>Charlotte pickup / hand delivery</option>
+      </select>
+    </label>
+    <label class="field">Notes<textarea name="notes" placeholder="Anything we should know: photo for a photo pendant, stone color, deadline&hellip;"></textarea></label>
+    <label class="agree"><input type="checkbox" name="deposit_agreement" value="agreed" required>
+      <span id="mto-agree">I understand this piece is made to order, a 50% deposit is required to start, deposits are non-refundable once in production, and the balance is due before it ships.</span></label>
+    <button type="submit" class="btn-gold" id="mto-submit">Continue to Deposit</button>
+  </form>
+</dialog>
+<script src="/collection/catalog.js"></script>
+<script src="/collection/collection.js"></script>
 </body>
 </html>
