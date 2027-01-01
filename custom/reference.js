@@ -2,12 +2,13 @@
   var strip = document.getElementById('ref-strip');
   if (!strip) return;
   var INSTOCK = [
-    { img: '/havin.jpg', name: 'HAVIN Cuban Link + Name Pendant', cat: 'chains', stock: true },
+    { img: '/havin.jpg', name: 'HAVIN Name Pendant (sold, can remake)', cat: 'pendants', stock: false },
+    { img: '/cuban.jpg', name: 'Iced Moissanite Cuban Link', cat: 'chains', stock: true },
     { img: '/watch.jpg', name: 'Baguette Iced Watch', cat: 'watches', stock: true },
     { img: '/bracelet.jpg', name: 'Moissanite Tennis Bracelet', cat: 'bracelets', stock: true },
-    { img: '/earrings.jpg', name: 'Moissanite Stud Earrings', cat: 'earrings', stock: true },
+    { img: '/earrings.jpg', name: 'Moissanite Stud Earrings (sold, can remake)', cat: 'earrings', stock: false },
     { img: '/rings.jpg', name: 'Square Cluster Ring', cat: 'rings', stock: true },
-    { img: '/motion.jpg', name: 'MOTION Name Pendant (sold, can remake)', cat: 'pendants', stock: true }
+    { img: '/motion.jpg', name: 'MOTION Name Pendant (sold, can remake)', cat: 'pendants', stock: false }
   ];
   var cat = ((window.AGEE || {}).items || []).map(function (r) {
     return { img: '/collection/img/' + r[0] + '.jpg', name: r[2] + ' (' + r[1] + ')', cat: r[3], stock: false };
